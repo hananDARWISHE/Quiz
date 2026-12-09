@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Projet d'Évaluation Pratique HEC-HMS (Séances 1 à 4) - Licence 2 Université de Lille</title>
+    <!-- Rendu LaTeX via MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #1e3d59;
+            --secondary: #17b978;
+            --accent: #ff6e40;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2b2d42;
+            --border: #e2e8f0;
+            --solution-bg: #f0fdf4;
+            --solution-border: #86efac;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 35px 45px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header .univ {
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #64748b;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin: 0 0 8px 0;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+            margin-top: 30px;
+            font-size: 1.3rem;
+        }
+
+        h3 {
+            color: #334155;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .badge-eval {
+            background-color: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .box {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--secondary);
+            padding: 15px 18px;
+            margin: 18px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .box-rain {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px 18px;
+            margin: 18px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .box-title {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .step {
+            margin-bottom: 18px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px 20px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-title::before {
+            content: "➔";
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-right: 8px;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.92em;
+        }
+
+        ol, ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .question {
+            background: #fff8f6;
+            border: 1px solid #fed7aa;
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .question-title {
+            font-weight: 700;
+            color: #9a3412;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .password-section {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .password-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .btn-check {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-check:hover {
+            background-color: #14283c;
+        }
+
+        .solution-box {
+            display: none;
+            background-color: var(--solution-bg);
+            border: 1px solid var(--solution-border);
+            border-left: 4px solid var(--secondary);
+            padding: 15px 18px;
+            margin-top: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .solution-title {
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 8px;
+        }
+
+        .pedagogy-highlight {
+            background-color: #dcfce7;
+            border: 1px solid #86efac;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.94rem;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 5px;
+            display: none;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+            .no-print, .solution-box, .password-section, .btn-check { display: none !important; }
+            .question { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="univ">Université de Lille • LGCgE • Licence 2 Génie Civil</div>
+        <h1>Mini-Projet Pratique d'Évaluation — HEC-HMS</h1>
+        <div class="subtitle">Test d'application sur machine : De la pluie de projet à la modélisation d'une crue (Séances 1 à 4)</div>
+    </div>
+
+    <div>
+        <span class="badge">Niveau : Licence 2 (L2)</span>
+        <span class="badge">Durée : 1h30 sur poste informatique</span>
+        <span class="badge badge-eval">Évaluation Pratique Notée</span>
+    </div>
+
+    <h2>1. Contexte du cas d'étude (Nouveau bassin versant)</h2>
+    <p>Vous êtes sollicité par une commune riveraine qui souhaite évaluer le comportement hydrologique d'un bassin versant périurbain nommé <strong><code>BV_Sud</code></strong> avant d'autoriser de nouveaux projets de construction.</p>
+    
+    <div class="box">
+        <div class="box-title">Caractéristiques physiques du bassin d'étude :</div>
+        <ul>
+            <li><strong>Nom de l'élément :</strong> <code>BV_Sud</code> relié à un exutoire <code>Exutoire_Sud</code>.</li>
+            <li><strong>Superficie (\(A\)) :</strong> <strong>\(15\text{ km}^2\)</strong></li>
+            <li><strong>Paramètre SCS-CN :</strong> <strong>\(CN = 78\)</strong> (Sols limoneux à tendance compacte, cultures intensives).</li>
+            <li><strong>Imperméabilisation directe (\(Impervious\)) :</strong> <strong>\(15\,\%\)</strong></li>
+            <li><strong>Temps de transfert (Lag Time) :</strong> \(T_{\text{lag}} = \mathbf{50\text{ minutes}}\).</li>
+        </ul>
+    </div>
+
+    <h3>Données pluviométriques de l'orage test (Durée : 3 heures)</h3>
+    <div class="box-rain">
+        <div class="box-title">Scénario de l'averse (Simulation globale de <code>06:00</code> à <code>18:00</code>) :</div>
+        <p style="margin-top: 4px; margin-bottom: 8px;">L'épisode pluvieux dure <strong>3 heures</strong> (de <code>06:00</code> à <code>09:00</code>) et apporte une hauteur totale de précipitation de <strong>\(60{,}00\text{ mm}\)</strong>, répartie heure par heure de la manière suivante :</p>
+        <ul style="margin-bottom: 6px;">
+            <li><strong>1<sup>re</sup> heure</strong> (de <code>06:00</code> à <code>07:00</code>) : <strong>\(10{,}00\text{ mm}\)</strong></li>
+            <li><strong>2<sup>e</sup> heure</strong> (de <code>07:00</code> à <code>08:00</code>) : <strong>\(20{,}00\text{ mm}\)</strong></li>
+            <li><strong>3<sup>e</sup> heure</strong> (de <code>08:00</code> à <code>09:00</code>) : <strong>\(30{,}00\text{ mm}\)</strong></li>
+        </ul>
+        <p style="margin-bottom: 0; font-size: 0.93rem; color: #334155;"><em>Au-delà de <code>09:00</code> (de <code>09:00</code> à <code>18:00</code>), la pluie est nulle (<code>0.00 mm</code>) afin d'observer la phase de vidange et de tarissement du bassin.</em></p>
+    </div>
+
+    <h2>2. Travail demandé sur le logiciel HEC-HMS</h2>
+    <div class="step">
+        <div class="step-title">Étapes de modélisation sur poste :</div>
+        <ol>
+            <li>Créer un nouveau projet HEC-HMS nommé <code>Evaluation_L2_NomEtudiant</code> (Système métrique : <strong>Metric</strong>).</li>
+            <li>Créer un <em>Basin Model</em> contenant <code>BV_Sud</code> (surface \(15\text{ km}^2\)) rattaché à <code>Exutoire_Sud</code>. Paramétrer <code>Loss = SCS Curve Number</code> (\(CN = 78\), \(Imp = 15\,\%\)) et <code>Transform = SCS Unit Hydrograph</code> (\(T_{\text{lag}} = 50\text{ min}\)).</li>
+            <li>Créer une station pluviométrique <code>Pluvio_Orage</code> au pas de temps horaire (<strong>Time Interval = 1 Hour</strong>, <em>Time Window</em> de <code>06:00</code> à <code>18:00</code>). Laisser <code>06:00</code> vide (instant initial), saisir les valeurs horaires correspondantes à <code>07:00</code>, <code>08:00</code> et <code>09:00</code>, puis saisir <code>0</code> de <code>10:00</code> à <code>18:00</code>.</li>
+            <li>Créer le modèle météorologique <code>Met_Eval</code>, l'associer au bassin <code>BV_Sud</code> et y affecter <code>Pluvio_Orage</code>.</li>
+            <li>Créer les spécifications de contrôle <code>Control_Eval</code> (de <code>06:00</code> à <code>18:00</code> au pas de calcul de <strong>5 Minutes</strong>).</li>
+            <li>Lancer la simulation (<em>Simulation Run</em>) et extraire les résultats demandés ci-dessous.</li>
+        </ol>
+    </div>
+
+    <h2>3. Questions du Mini-Projet & Saisie des résultats</h2>
+
+    <!-- QUESTION 1 -->
+    <div class="question">
+        <div class="question-title">Question 1 : Bilan de masse et volume d'infiltration</div>
+        <p>1. Quelle est la lame d'eau totale de précipitation reçue (\(P\)) ?</p>
+        <p>2. Relever la hauteur d'eau perdue par infiltration et stockage dans le sol (<em>Loss Volume</em>) en millimètres.</p>
+        <p>3. En déduire la lame d'eau ruisselée efficace (\(P_e\) ou <em>Direct Runoff Volume</em>) et calculer le <strong>coefficient d'écoulement (\(C_e\))</strong> en pourcentage.</p>
+    </div>
+
+    <!-- QUESTION 2 -->
+    <div class="question">
+        <div class="question-title">Question 2 : Cinétique de la crue et débit de pointe</div>
+        <p>1. Ouvrir le graphique de résultats (<em>View Graph</em>) de <code>BV_Sud</code>. À quelle heure exacte se produit le <strong>débit de pointe maximal (\(Q_p\))</strong> ?</p>
+        <p>2. Quelle est la valeur de ce débit maximal \(Q_p\) en \(\text{m}^3/\text{s}\) ?</p>
+        <p>3. Expliquer pourquoi le pic de débit ne se produit pas pendant l'heure la plus intense (<code>08:00</code>–<code>09:00</code>), mais plus tard (rôle du \(T_{\text{lag}}\)).</p>
+    </div>
+
+    <!-- ZONE PROTÉGÉE PAR MOT DE PASSE (Masquée à l'impression) -->
+    <div class="no-print" style="margin-top: 35px; border-top: 2px dashed #cbd5e1; padding-top: 20px;">
+        <h3>🔑 Correction et Résultats Officiels</h3>
+        <p><em>Veuillez entrer le code d'accès communiqué par l'enseignant pour afficher les résultats de référence et valider votre manipulation :</em></p>
+        
+        <div class="password-section">
+            <input type="password" id="pwdInput" class="password-input" placeholder="Entrer le code secret...">
+            <button class="btn-check" onclick="checkPassword()">Afficher la correction</button>
+            <span id="errorMsg" class="error-msg">Code incorrect ! Demandez le code à l'enseignant.</span>
+        </div>
+
+        <div id="protectedSolution" class="solution-box">
+            <div class="solution-title">Corrigé officiel de l'évaluation pratique :</div>
+            
+            <p><strong>1. Bilan volumétrique (Question 1) :</strong></p>
+            <ul>
+                <li>Précipitation totale (\(P\)) : \(\mathbf{60{,}00\text{ mm}}\) (soit un volume total tombé de \(900\,000\text{ m}^3\) sur \(15\text{ km}^2\)).</li>
+                <li>Lame d'infiltration (<em>Loss Volume</em>) : \(\mathbf{35{,}89\text{ mm}}\) (soit un volume de \(538\,300\text{ m}^3\) infiltrés et stockés).</li>
+                <li>Lame ruisselée efficace (<em>Direct Runoff Volume</em>, \(P_e\)) : \(\mathbf{24{,}11\text{ mm}}\) (soit un volume de \(361\,700\text{ m}^3\) à l'exutoire).</li>
+                <li><strong>Coefficient d'écoulement :</strong> 
+                    $$C_e = \frac{24{,}11}{60{,}00} = \mathbf{40{,}2\,\%}$$
+                </li>
+            </ul>
+
+            <p><strong>2. Caractéristiques de la crue (Question 2) :</strong></p>
+            <ul>
+                <li>L'intensité maximale de pluie (\(30{,}00\text{ mm/h}\)) s'étale de <code>08:00</code> à <code>09:00</code> (3<sup>e</sup> heure de l'épisode), période durant laquelle le sol s'est déjà saturé et produit la plus forte pluie nette.</li>
+                <li><strong>Débit de pointe maximal (\(Q_p\)) :</strong> Atteint environ \(\mathbf{56{,}2\text{ m}^3/\text{s}}\).</li>
+                <li><strong>Heure exacte de la pointe :</strong> Vers <strong>09:30</strong> (soit 30 minutes après la fin de l'averse ; ce décalage est dicté par le temps de transfert \(T_{\text{lag}} = 50\text{ min}\) appliqué au centre de gravité de la pluie efficace de la 3<sup>e</sup> heure et par la forme de l'hydrogramme unitaire du SCS).</li>
+            </ul>
+
+            <div class="pedagogy-highlight">
+                <strong>Validation de fin de TP :</strong> Si vos valeurs sous HEC-HMS concordent avec ces chiffres à \(\pm 2\%\) près, votre modèle est correctement paramétré. Vous maîtrisez désormais l'ensemble du cycle de modélisation pluie-débit (SCS-CN et hydrogramme unitaire) !
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Script de protection par mot de passe -->
+<script>
+    function checkPassword() {
+        var inputVal = document.getElementById("pwdInput").value;
+        var solBox = document.getElementById("protectedSolution");
+        var errorMsg = document.getElementById("errorMsg");
+
+        if (inputVal === "7777") {
+            solBox.style.display = "block";
+            errorMsg.style.display = "none";
+            document.getElementById("pwdInput").value = "";
+        } else {
+            errorMsg.style.display = "inline";
+            solBox.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
